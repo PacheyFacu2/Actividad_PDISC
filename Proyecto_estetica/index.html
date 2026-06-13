@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centro de Estética - Reservas</title>
+  <link rel="stylesheet" href="CSS/Styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <h1>💅 Bella Spa</h1>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#reservas">Reservas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <section id="reservas" class="card">
+      <h2>Reservá tu turno</h2>
+
+      <label for="servicio">Servicio:</label>
+      <select id="servicio">
+        <option value="manicuria">Manicuría</option>
+        <option value="masajes">Masajes</option>
+      </select>
+
+      <h3>Disponibilidad semanal (Lun - Vie)</h3>
+      <div id="calendario" class="calendario"></div>
+
+      <label for="turnoSeleccionado">Turno seleccionado:</label>
+      <input type="text" id="turnoSeleccionado" readonly placeholder="Seleccioná una celda verde" />
+
+      <button id="btnReservar">Confirmar Reserva</button>
+
+      <div id="confirmacion" class="confirmacion oculto"></div>
+    </section>
+  </main>
+
+  <script src="JS/index.js"></script>
+</body>
+</html>

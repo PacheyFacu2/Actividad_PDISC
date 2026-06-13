@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblioteca Comunitaria</title>
+  <link rel="stylesheet" href="CSS/Styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <h1>📚 Biblioteca Comunitaria</h1>
+  </header>
+
+  <main class="contenedor">
+
+    <section class="card">
+      <h2>1. Registro del Lector</h2>
+      <label for="nombre">Nombre completo:</label>
+      <input type="text" id="nombre" placeholder="Ej: Juan Pérez" />
+
+      <label for="email">Correo (Gmail):</label>
+      <input type="email" id="email" placeholder="ejemplo@gmail.com" />
+    </section>
+
+    <section class="card">
+      <h2>2. Búsqueda de Libro</h2>
+      <label for="buscador">Buscar libro:</label>
+      <div class="buscador-wrapper">
+        <input type="text" id="buscador" placeholder="Escribí el título..." autocomplete="off" />
+        <ul id="sugerencias" class="sugerencias"></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Recepción del Libro</h2>
+      <label for="libroLlevado">Libro llevado:</label>
+      <input type="text" id="libroLlevado" readonly placeholder="Seleccioná un libro arriba" />
+
+      <label for="diaDevolucion">Día de devolución:</label>
+      <select id="diaDevolucion">
+        <option value="">-- Seleccionar --</option>
+        <option value="15">Lunes 15</option>
+        <option value="16">Martes 16</option>
+        <option value="17">Miércoles 17</option>
+        <option value="18">Jueves 18</option>
+        <option value="19">Viernes 19</option>
+      </select>
+
+      <button id="btnConfirmar">Confirmar Préstamo y Enviar Correo</button>
+    </section>
+
+    <section id="emailBox" class="email-box oculto">
+      <div class="email-header">
+        <p><b>De:</b> <span id="emailDe">biblioteca@comunidad.org</span></p>
+        <p><b>Para:</b> <span id="emailPara"></span></p>
+        <p><b>Asunto:</b> Confirmación de préstamo bibliotecario</p>
+      </div>
+      <div class="email-body" id="emailCuerpo"></div>
+    </section>
+
+  </main>
+
+  <script src="JS/index.js"></script>
+</body>
+</html>

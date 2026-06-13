@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Distribuidora - Ingreso y Salida de Cajones</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#fdf6ec; padding:30px; display:flex; flex-direction:column; align-items:center; }
+  h1 { color:#333; }
+  .form-group { margin:15px 0; width:320px; }
+  label { display:block; margin-bottom:5px; font-weight:bold; }
+  input { width:100%; padding:8px; box-sizing:border-box; border:1px solid #ccc; border-radius:5px; }
+  .botones { display:flex; gap:15px; margin-top:10px; }
+  button { padding:10px 20px; border:none; border-radius:6px; cursor:pointer; color:white; font-size:1em; }
+  .btn-ingreso { background:#27ae60; }
+  .btn-salida { background:#c0392b; }
+  table { margin-top:25px; border-collapse: collapse; width:600px; }
+  th, td { border:1px solid #999; padding:8px; text-align:center; }
+  th { background:#34495e; color:white; }
+  .mensaje { margin-top:10px; color:#2980b9; font-weight:bold; min-height:20px; }
+</style>
+</head>
+<body>
+<h1>Control de Ingreso y Salida de Cajones de Cerveza</h1>
+
+<div class="form-group">
+  <label for="cantidad">Cargar cantidad</label>
+  <input type="number" id="cantidad" min="1" placeholder="Cantidad de cajones">
+</div>
+
+<div class="botones">
+  <button class="btn-ingreso" onclick="registrar('ingreso')">Registrar Ingreso (fecha y hora)</button>
+  <button class="btn-salida" onclick="registrar('salida')">Registrar Salida (fecha y hora)</button>
+</div>
+
+<div class="mensaje" id="mensaje"></div>
+
+<table id="tabla">
+  <thead>
+    <tr><th>Tipo</th><th>Cantidad</th><th>Fecha y Hora</th></tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+  let registros = JSON.parse(localStorage.getItem('registrosBebidas')) || [];
+
+  function render() {
+    const tbody = document.querySelector('#tabla tbody');
+    tbody.innerHTML = '';
+    registros.forEach(r => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${r.tipo}</td><td>${r.cantidad}</td><td>${r.fecha}</td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function registrar(tipo) {
+    const cantidad = document.getElementById('cantidad').value;
+    const msg = document.getElementById('mensaje');
+    if (!cantidad || cantidad <= 0) {
+      msg.textContent = 'Ingrese una cantidad válida.';
+      msg.style.color = '#c0392b';
+      return;
+    }
+    const fecha = new Date().toLocaleString();
+    const registro = {
+      tipo: tipo === 'ingreso' ? 'Ingreso' : 'Salida',
+      cantidad: cantidad,
+      fecha: fecha
+    };
+    registros.push(registro);
+    localStorage.setItem('registrosBebidas', JSON.stringify(registros));
+    msg.textContent = 'Se guardó en la base de datos correctamente.';
+    msg.style.color = '#27ae60';
+    document.getElementById('cantidad').value = '';
+    render();
+  }
+
+  render();
+</script>
+</body>
+</html>

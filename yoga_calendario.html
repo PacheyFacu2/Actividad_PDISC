@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Calendario de Clases de Yoga</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#eef7f0; padding:30px; display:flex; flex-direction:column; align-items:center; }
+  h1 { color:#333; }
+  .controles { display:flex; gap:15px; margin-bottom:20px; align-items:center; }
+  label { font-weight:bold; }
+  input { padding:6px; border:1px solid #ccc; border-radius:5px; }
+  button { padding:8px 16px; border:none; border-radius:6px; cursor:pointer; color:white; }
+  .btn-limite { background:#2980b9; }
+  .btn-reparto { background:#8e44ad; }
+  table { border-collapse: collapse; margin-top:20px; width:700px; }
+  th, td { border:1px solid #999; padding:10px; text-align:center; }
+  th { background:#27ae60; color:white; }
+  .lleno { background:#e74c3c; color:white; }
+  .libre { background:#2ecc71; color:white; }
+  .mensaje { margin-top:10px; font-weight:bold; min-height:20px; color:#2980b9; }
+  input.alumnos { width:60px; text-align:center; }
+</style>
+</head>
+<body>
+<h1>Calendario - Límite de Alumnos por Clase</h1>
+
+<div class="controles">
+  <label for="limite">Límite de alumnos por clase:</label>
+  <input type="number" id="limite" min="1" value="10">
+  <button class="btn-limite" onclick="actualizarLimite()">Aplicar Límite</button>
+  <button class="btn-reparto" onclick="repartirAlumnos()">Reparto Automático</button>
+</div>
+
+<div class="mensaje" id="mensaje"></div>
+
+<table id="tabla">
+  <thead>
+    <tr>
+      <th>Día</th>
+      <th>Horario</th>
+      <th>Alumnos</th>
+      <th>Espacio disponible</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+  let limite = parseInt(localStorage.getItem('limiteYoga')) || 10;
+  document.getElementById('limite').value = limite;
+
+  let clases = JSON.parse(localStorage.getItem('clasesYoga')) || [
+    { dia: 'Lunes', horario: '08:00', alumnos: 8 },
+    { dia: 'Lunes', horario: '18:00', alumnos: 12 },
+    { dia: 'Miércoles', horario: '08:00', alumnos: 5 },
+    { dia: 'Miércoles', horario: '18:00', alumnos: 15 },
+    { dia: 'Viernes', horario: '08:00', alumnos: 10 },
+  ];
+
+  function render() {
+    const tbody = document.querySelector('#tabla tbody');
+    tbody.innerHTML = '';
+    clases.forEach((c, i) => {
+      const espacio = limite - c.alumnos;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${c.dia}</td>
+        <td>${c.horario}</td>
+        <td><input class="alumnos" type="number" min="0" value="${c.alumnos}" onchange="cambiarAlumnos(${i}, this.value)"></td>
+        <td class="${espacio < 0 ? 'lleno' : 'libre'}">${espacio < 0 ? 'Excedido por ' + Math.abs(espacio) : espacio + ' lugares libres'}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function cambiarAlumnos(i, valor) {
+    clases[i].alumnos = parseInt(valor) || 0;
+    guardar();
+    render();
+  }
+
+  function actualizarLimite() {
+    limite = parseInt(document.getElementById('limite').value) || 1;
+    guardar();
+    render();
+    const msg = document.getElementById('mensaje');
+    msg.textContent = 'Límite actualizado a ' + limite + ' alumnos por clase.';
+    setTimeout(() => msg.textContent = '', 2500);
+  }
+
+  function repartirAlumnos() {
+    // Calcula total de alumnos y los reparte equitativamente entre las clases,
+    // dejando espacio libre para nuevos alumnos según el límite.
+    const totalAlumnos = clases.reduce((sum, c) => sum + c.alumnos, 0);
+    const cantidadClases = clases.length;
+    const promedio = Math.floor(totalAlumnos / cantidadClases);
+
+    clases.forEach(c => {
+      c.alumnos = Math.min(promedio, limite);
+    });
+
+    guardar();
+    render();
+    const msg = document.getElementById('mensaje');
+    msg.textContent = 'Reparto realizado: alumnos distribuidos equitativamente para liberar espacio.';
+    setTimeout(() => msg.textContent = '', 3000);
+  }
+
+  function guardar() {
+    localStorage.setItem('limiteYoga', limite);
+    localStorage.setItem('clasesYoga', JSON.stringify(clases));
+  }
+
+  render();
+</script>
+</body>
+</html>

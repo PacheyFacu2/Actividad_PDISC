@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vivero - Control de Stock</title>
+  <link rel="stylesheet" href="CSS/Styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <h1>🌿 Vivero El Jardín</h1>
+    <span>Panel del Dueño</span>
+  </header>
+
+  <main class="contenedor">
+    <section class="card">
+      <h2>Stock de Productos</h2>
+      <div id="grilla" class="grilla">
+        <div class="producto" data-id="orquidea" data-stock="8">
+          <h3>🌺 Orquídea</h3>
+          <p>Stock: <span class="stock">8</span> unidades</p>
+          <div class="controles">
+            <button class="btn-menos">−</button>
+            <button class="btn-mas">+</button>
+          </div>
+        </div>
+
+        <div class="producto" data-id="helecho" data-stock="3">
+          <h3>🌿 Helecho</h3>
+          <p>Stock: <span class="stock">3</span> unidades</p>
+          <div class="controles">
+            <button class="btn-menos">−</button>
+            <button class="btn-mas">+</button>
+          </div>
+        </div>
+
+        <div class="producto" data-id="suculenta" data-stock="12">
+          <h3>🌵 Suculenta</h3>
+          <p>Stock: <span class="stock">12</span> unidades</p>
+          <div class="controles">
+            <button class="btn-menos">−</button>
+            <button class="btn-mas">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>⚠ Alertas de Reposición</h2>
+      <ul id="alertas"><li class="vacio">Sin alertas por ahora.</li></ul>
+    </section>
+  </main>
+
+  <script src="JS/index.js"></script>
+</body>
+</html>
