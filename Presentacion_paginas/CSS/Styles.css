@@ -1,0 +1,547 @@
+/* ============================================================
+   PORTFOLIO — ECOSISTEMA DE APLICACIONES WEB
+   Archivo: CSS/Styles.css
+   ============================================================ */
+
+/* ---- VARIABLES GLOBALES ---- */
+:root {
+  --color-primario:   #0f172a;
+  --color-secundario: #1e293b;
+  --color-acento:     #3b82f6;
+  --color-acento-h:   #2563eb;
+  --color-fondo:      #f8fafc;
+  --color-card:       #ffffff;
+  --color-texto:      #334155;
+  --color-mutado:     #64748b;
+  --color-borde:      #e2e8f0;
+  --fuente: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --radio-card: 12px;
+  --radio-carrusel: 16px;
+  --sombra-card: 0 4px 12px rgba(0, 0, 0, 0.04);
+  --sombra-card-h: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* ---- RESET BASE ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fuente);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+  padding-bottom: 5rem;
+}
+
+/* ============================================================
+   ENCABEZADO
+   ============================================================ */
+.portfolio-header {
+  background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+  color: #ffffff;
+  padding: 3.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  margin-bottom: 2.5rem;
+}
+
+.portfolio-header h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.6rem;
+  line-height: 1.2;
+}
+
+.portfolio-header p {
+  color: #94a3b8;
+  font-size: 1.1rem;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   CONTENEDOR PRINCIPAL
+   ============================================================ */
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.seccion-titulo {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--color-primario);
+  margin: 2.5rem 0 1.4rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 2px solid var(--color-borde);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ============================================================
+   CARRUSEL
+   ============================================================ */
+.carrusel-contenedor {
+  position: relative;
+  background-color: #0d1117;
+  border-radius: var(--radio-carrusel);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+/* Área de slides con altura fija */
+.carrusel-slides {
+  position: relative;
+  width: 100%;
+  height: 540px;           /* altura fija en desktop */
+}
+
+/* Cada slide: posición absoluta superpuesta */
+.slide {
+  position: absolute;
+  inset: 0;                /* top/right/bottom/left = 0 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.55s ease-in-out;
+  z-index: 1;
+}
+
+.slide.activa {
+  opacity: 1;
+  z-index: 2;
+}
+
+/*
+  Imagen: ocupa todo el slide pero con contain para no
+  recortar ni distorsionar la captura de pantalla.
+  El fondo oscuro (#0d1117) llena los espacios laterales.
+*/
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Pie del slide con gradiente */
+.slide-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, transparent 100%);
+  color: #ffffff;
+  padding: 3rem 2rem 1.6rem;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.slide-caption h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: #60a5fa;
+}
+
+.slide-caption p {
+  font-size: 0.92rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+/* ---- Botones Prev / Next ---- */
+.carrusel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  line-height: 1;
+}
+
+.carrusel-btn:hover {
+  background-color: var(--color-acento);
+  border-color: var(--color-acento);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.carrusel-btn:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.carrusel-btn.prev { left: 14px; }
+.carrusel-btn.next { right: 14px; }
+
+/* ---- Dots indicadores ---- */
+.carrusel-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.2rem 0 0.5rem;
+  flex-wrap: wrap;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background-color: #cbd5e1;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: width 0.3s ease, background-color 0.3s ease, border-radius 0.3s ease;
+  flex-shrink: 0;
+}
+
+.dot.activa {
+  background-color: var(--color-acento);
+  width: 26px;
+  border-radius: 5px;
+}
+
+.dot:hover:not(.activa) {
+  background-color: #94a3b8;
+}
+
+/* ============================================================
+   GRILLA DE TARJETAS
+   ============================================================ */
+.grilla-sistemas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.tarjeta-sistema {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-card);
+  padding: 1.6rem;
+  box-shadow: var(--sombra-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.tarjeta-sistema:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--sombra-card-h);
+  border-color: #cbd5e1;
+}
+
+.tarjeta-info h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-primario);
+  margin-bottom: 0.5rem;
+}
+
+.tarjeta-info p {
+  font-size: 0.91rem;
+  color: var(--color-mutado);
+  margin-bottom: 1rem;
+  line-height: 1.55;
+}
+
+/* ---- Tags de tecnología ---- */
+.tags-tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.4rem;
+}
+
+.tag-tech {
+  background-color: #f1f5f9;
+  color: #475569;
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 0.22rem 0.65rem;
+  border-radius: 4px;
+  letter-spacing: 0.01em;
+}
+
+/* ---- Botón de acceso ---- */
+.btn-enlace {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background-color: #f1f5f9;
+  color: var(--color-primario);
+  text-decoration: none;
+  padding: 0.72rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid var(--color-borde);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-enlace:hover {
+  background-color: var(--color-acento);
+  color: #ffffff;
+  border-color: var(--color-acento);
+}
+
+.btn-enlace:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .grilla-sistemas {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .portfolio-header {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .portfolio-header h1 {
+    font-size: 1.85rem;
+  }
+
+  .portfolio-header p {
+    font-size: 1rem;
+  }
+
+  .carrusel-slides {
+    height: 340px;
+  }
+
+  .slide-caption {
+    padding: 2rem 1.2rem 1rem;
+  }
+
+  .slide-caption h3 {
+    font-size: 1.05rem;
+  }
+
+  .slide-caption p {
+    font-size: 0.83rem;
+  }
+
+  .carrusel-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 0.95rem;
+  }
+
+  .grilla-sistemas {
+    grid-template-columns: 1fr;
+  }
+
+  .seccion-titulo {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .carrusel-slides {
+    height: 260px;
+  }
+
+  .slide-caption h3 {
+    font-size: 0.95rem;
+  }
+
+  .slide-caption p {
+    display: none; /* en pantallas muy chicas se oculta la descripción para no saturar */
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .dot.activa {
+    width: 20px;
+  }
+}
+
+/* ============================================================
+   NAVBAR — BARRA DE NAVEGACIÓN SUPERIOR
+   ============================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(90deg, #0f172a 0%, #1e3a5f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 56px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(6px);
+}
+
+.navbar-brand {
+  color: #e2e8f0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ---- Botón "Contáctanos" ---- */
+.navbar-dropdown-wrapper {
+  position: relative;
+}
+
+.navbar-btn {
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  color: #93c5fd;
+  padding: 0.42rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+  font-family: var(--fuente);
+}
+
+.navbar-btn:hover,
+.navbar-btn.abierto {
+  background: rgba(59, 130, 246, 0.3);
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+/* ---- Dropdown ---- */
+.navbar-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  min-width: 240px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  animation: fadeSlideDown 0.2s ease forwards;
+  z-index: 200;
+}
+
+.navbar-dropdown.visible {
+  display: block;
+}
+
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Ítems del dropdown ---- */
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1.1rem;
+  text-decoration: none;
+  color: #e2e8f0;
+  transition: background 0.18s ease;
+  border-bottom: 1px solid #2d3f55;
+}
+
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.dropdown-item:hover {
+  background: rgba(59, 130, 246, 0.12);
+}
+
+/* Avatar circular con iniciales */
+.dropdown-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0.03em;
+}
+
+.dropdown-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.dropdown-info strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.dropdown-info small {
+  font-size: 0.76rem;
+  color: #64748b;
+}
+
+/* ---- Responsive navbar ---- */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0 1rem;
+    height: 52px;
+  }
+
+  .navbar-brand {
+    display: none;
+  }
+
+  .navbar-dropdown {
+    right: 0;
+    min-width: 210px;
+  }
+}

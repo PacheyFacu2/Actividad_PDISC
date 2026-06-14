@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Ecosistema de Aplicaciones Web</title>
+  <link rel="stylesheet" href="CSS/Styles.css" />
+</head>
+<body>
+
+  <!-- ===== BARRA DE NAVEGACIÓN SUPERIOR ===== -->
+<nav class="navbar">
+  <span class="navbar-brand">Portfolio Web</span>
+  <div class="navbar-menu">
+    <div class="navbar-dropdown-wrapper">
+      <button class="navbar-btn" id="btnContacto" aria-haspopup="true" aria-expanded="false">
+        Contáctanos ▾
+      </button>
+      <div class="navbar-dropdown" id="dropdownContacto" role="menu">
+        <a href="facundogonzalez.com/index.html" class="dropdown-item" role="menuitem">
+          <span class="dropdown-avatar">FG</span>
+          <span class="dropdown-info">
+            <strong>Facundo González</strong>
+            <small>Ver página de contacto</small>
+          </span>
+        </a>
+        <a href="contacto_francisco.html" class="dropdown-item" role="menuitem">
+          <span class="dropdown-avatar">FP</span>
+          <span class="dropdown-info">
+            <strong>Francisco Pacheco</strong>
+            <small>Ver página de contacto</small>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  <header class="portfolio-header">
+    <h1>Ecosistema de Aplicaciones Web</h1>
+    <p>Soluciones integradas desarrolladas en JavaScript nativo, implementando persistencia de estados, validaciones y diseño de interfaces reactivas.</p>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- ===== SECCIÓN CARRUSEL ===== -->
+    <h2 class="seccion-titulo">🖼️ Galería de Interfaces Dinámicas</h2>
+
+    <div class="carrusel-contenedor">
+      <button class="carrusel-btn prev" id="btnPrev" aria-label="Anterior">&#10094;</button>
+      <button class="carrusel-btn next" id="btnNext" aria-label="Siguiente">&#10095;</button>
+
+      <div class="carrusel-slides" id="carruselSlides">
+
+        <!-- Slide 1 -->
+        <div class="slide activa">
+          <img src="img/2da_imagen.jpeg" alt="Distribuidora de Bebidas — Panel de Control" />
+          <div class="slide-caption">
+            <h3>Distribuidora de Bebidas (Panel de Control)</h3>
+            <p>Formulario estructurado para la carga interactiva de cajones vacíos y llenos.</p>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+          <img src="img/1ra_imagen.jpeg" alt="Distribuidora de Bebidas — Historial Persistido" />
+          <div class="slide-caption">
+            <h3>Distribuidora de Bebidas (Historial Persistido)</h3>
+            <p>Auditoría de movimientos dinámicos con marcas temporales guardadas en LocalStorage.</p>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+          <img src="img/1.jpeg" alt="Hotel Canino — Tablero Inicial" />
+          <div class="slide-caption">
+            <h3>Hotel Canino (Tablero Inicial)</h3>
+            <p>Estado inicial del hospedaje interactivo mostrando celdas disponibles y cálculo automatizado.</p>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide">
+          <img src="img/2.jpeg" alt="Hotel Canino — Asignación y Persistencia" />
+          <div class="slide-caption">
+            <h3>Hotel Canino (Asignación y Persistencia)</h3>
+            <p>Control visual de conmutación de caniles con almacenamiento de estado en el navegador.</p>
+          </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide">
+          <img src="img/3.jpeg" alt="Yoga — Control de Aforo" />
+          <div class="slide-caption">
+            <h3>Calendario de Yoga (Control de Aforo)</h3>
+            <p>Interfaz de entrada para el establecimiento dinámico de límites máximos por clase.</p>
+          </div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="slide">
+          <img src="img/4.jpeg" alt="Yoga — Reparto Automatizado" />
+          <div class="slide-caption">
+            <h3>Calendario de Yoga (Reparto Automatizado)</h3>
+            <p>Ejecución del algoritmo de distribución equitativa de alumnos para optimizar cupos.</p>
+          </div>
+        </div>
+
+        <!-- Slide 7 -->
+        <div class="slide">
+          <img src="img/Captura de pantalla 2026-06-13 193601.png" alt="Biblioteca Comunitaria — Buscador Predictivo" />
+          <div class="slide-caption">
+            <h3>Biblioteca Comunitaria (Filtro Predictivo)</h3>
+            <p>Buscador en tiempo real acoplado a sugerencias automatizadas del stock bibliográfico.</p>
+          </div>
+        </div>
+
+        <!-- Slide 8 -->
+        <div class="slide">
+          <img src="img/Captura de pantalla 2026-06-13 210326.png" alt="Biblioteca Comunitaria — Simulador de Email" />
+          <div class="slide-caption">
+            <h3>Biblioteca Comunitaria (Simulador de Email)</h3>
+            <p>Renderización dinámica del comprobante formal y plazos de devolución calculados.</p>
+          </div>
+        </div>
+
+        <!-- Slide 9 -->
+        <div class="slide">
+          <img src="img/Captura de pantalla 2026-06-13 193851.png" alt="Bella Spa — Matriz de Turnos" />
+          <div class="slide-caption">
+            <h3>Bella Spa (Matriz de Turnos Semanales)</h3>
+            <p>Generador estocástico de celdas semanales con bloqueo selectivo de turnos ocupados.</p>
+          </div>
+        </div>
+
+        <!-- Slide 10 -->
+        <div class="slide">
+          <img src="img/Captura de pantalla 2026-06-13 193909.png" alt="Bella Spa — Confirmación de Reserva" />
+          <div class="slide-caption">
+            <h3>Bella Spa (Confirmación de Reserva)</h3>
+            <p>Módulo de captura que emite la confirmación del servicio, bloqueando duplicados.</p>
+          </div>
+        </div>
+
+        <!-- Slide 11 -->
+        <div class="slide">
+          <img src="img/Captura de pantalla 2026-06-13 194049.png" alt="Vivero El Jardín — Gestión de Inventario" />
+          <div class="slide-caption">
+            <h3>Vivero El Jardín (Gestión de Inventario)</h3>
+            <p>Consola para dueños que centraliza las existencias actuales de plantas en tiempo real.</p>
+          </div>
+        </div>
+
+        <!-- Slide 12 -->
+        <div class="slide">
+          <img src="img/Captura de pantalla 2026-06-13 194104.png" alt="Vivero El Jardín — Disparador de Alertas" />
+          <div class="slide-caption">
+            <h3>Vivero El Jardín (Disparador de Alertas)</h3>
+            <p>Lógica reactiva que detecta umbrales bajos e inyecta alertas críticas visuales en el DOM.</p>
+          </div>
+        </div>
+
+      </div><!-- /carrusel-slides -->
+    </div><!-- /carrusel-contenedor -->
+
+    <!-- Indicadores (dots) -->
+    <div class="carrusel-dots" id="carruselDots">
+      <span class="dot activa" data-index="0"></span>
+      <span class="dot" data-index="1"></span>
+      <span class="dot" data-index="2"></span>
+      <span class="dot" data-index="3"></span>
+      <span class="dot" data-index="4"></span>
+      <span class="dot" data-index="5"></span>
+      <span class="dot" data-index="6"></span>
+      <span class="dot" data-index="7"></span>
+      <span class="dot" data-index="8"></span>
+      <span class="dot" data-index="9"></span>
+      <span class="dot" data-index="10"></span>
+      <span class="dot" data-index="11"></span>
+    </div>
+
+    <!-- ===== SECCIÓN TARJETAS ===== -->
+    <h2 class="seccion-titulo">🚀 Acceso Directo a Módulos</h2>
+
+    <div class="grilla-sistemas">
+
+      <article class="tarjeta-sistema">
+        <div class="tarjeta-info">
+          <h3>📦 Distribuidora de Bebidas</h3>
+          <p>Control de flujos logísticos de cajones. Inyecta registros con marcas de tiempo automáticas y persiste los datos en base de datos local.</p>
+          <div class="tags-tecnologias">
+            <span class="tag-tech">LocalStorage</span>
+            <span class="tag-tech">Date Object</span>
+            <span class="tag-tech">Form Validation</span>
+          </div>
+        </div>
+        <a href="distribuidora_bebidas.html" class="btn-enlace">Abrir Sistema →</a>
+      </article>
+
+      <article class="tarjeta-sistema">
+        <div class="tarjeta-info">
+          <h3>🐕 Hotel Canino</h3>
+          <p>Tablero de asignación interactivo para 10 caniles. Permite cambiar estados de ocupación mediante eventos click y almacena la grilla de forma persistente.</p>
+          <div class="tags-tecnologias">
+            <span class="tag-tech">Grid Interaction</span>
+            <span class="tag-tech">State Sync</span>
+            <span class="tag-tech">Dynamic Counters</span>
+          </div>
+        </div>
+        <a href="hotel_canino.html" class="btn-enlace">Abrir Sistema →</a>
+      </article>
+
+      <article class="tarjeta-sistema">
+        <div class="tarjeta-info">
+          <h3>🧘 Calendario de Yoga</h3>
+          <p>Administrador de asistencia con control estricto de aforo máximo. Cuenta con un algoritmo dinámico que automatiza la distribución equitativa de alumnos.</p>
+          <div class="tags-tecnologias">
+            <span class="tag-tech">Data Matrix</span>
+            <span class="tag-tech">Math Algorithms</span>
+            <span class="tag-tech">DOM Injection</span>
+          </div>
+        </div>
+        <a href="yoga_calendario.html" class="btn-enlace">Abrir Sistema →</a>
+      </article>
+
+      <article class="tarjeta-sistema">
+        <div class="tarjeta-info">
+          <h3>📚 Biblioteca Comunitaria</h3>
+          <p>Sistema de gestión de préstamos con motor de búsqueda predictivo. Genera notificaciones formales simuladas mediante expresiones regulares.</p>
+          <div class="tags-tecnologias">
+            <span class="tag-tech">RegEx Email</span>
+            <span class="tag-tech">Predictive Search</span>
+            <span class="tag-tech">String Templates</span>
+          </div>
+        </div>
+        <a href="Proyecto_biblioteca/biblioteca.html" class="btn-enlace">Abrir Sistema →</a>
+      </article>
+
+      <article class="tarjeta-sistema">
+        <div class="tarjeta-info">
+          <h3>💅 Bella Spa</h3>
+          <p>Agenda interactiva semanal para reserva de turnos estéticos. Cuenta con un selector de servicios acoplado a celdas reactivas de exclusión mutua.</p>
+          <div class="tags-tecnologias">
+            <span class="tag-tech">Stochastic Matrix</span>
+            <span class="tag-tech">Click Catchers</span>
+            <span class="tag-tech">UI/UX Flow</span>
+          </div>
+        </div>
+        <a href="Proyecto_estetica/index.html" class="btn-enlace">Abrir Sistema →</a>
+      </article>
+
+      <article class="tarjeta-sistema">
+        <div class="tarjeta-info">
+          <h3>🌿 Vivero El Jardín</h3>
+          <p>Panel crítico de inventario para dueños de comercios. Dispara animaciones de advertencia e inyecta listados reactivos cuando el stock rompe el umbral mínimo.</p>
+          <div class="tags-tecnologias">
+            <span class="tag-tech">Threshold Watchers</span>
+            <span class="tag-tech">CSS Keyframes</span>
+            <span class="tag-tech">Event Delegation</span>
+          </div>
+        </div>
+        <a href="Proyecto_vivero/vivero.html" class="btn-enlace">Abrir Sistema →</a>
+      </article>
+
+    </div><!-- /grilla-sistemas -->
+
+  </main>
+
+  <script src="JS/index.js"></script>
+</body>
+</html>
